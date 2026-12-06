@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Films — Sanyo</title>
+  <meta name="description" content="Films Sanyo has watched, logged on Letterboxd." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./index.html">Ashik Sanyo</a>
+      <nav class="nav" id="site-nav">
+        <a href="./writing.html">writing</a>
+        <a href="./projects.html">projects</a>
+        <a href="./uses.html">uses</a>
+        <a href="./films.html" aria-current="page">films</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-controls="site-nav" onclick="document.getElementById('site-nav').classList.toggle('open')">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="meta">
+        <span class="time" id="clock">—:—</span>
+        <span class="sep">|</span>
+        <span class="loc">Bangalore, IN</span>
+        <span class="wx"><span class="wx-icon">☁</span><span id="weather-temp">—°C</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <a class="crumb" href="./index.html">‹ Home</a>
+    <h1 class="page-title"><span class="ego-normal">Films</span><span class="ego-alt">Screenings</span></h1>
+
+    <p class="films-intro">
+      What I've been watching, logged on
+      <a href="https://letterboxd.com/ashiksanyo/films/" target="_blank" rel="noopener">Letterboxd</a>.
+      Newest releases first.
+    </p>
+    <p class="films-stats" id="films-stats"></p>
+
+    <div id="films"></div>
+    <noscript><p class="empty-note">Turn on JavaScript to see the posters, or browse them on <a href="https://letterboxd.com/ashiksanyo/films/">Letterboxd</a>.</p></noscript>
+
+    <a class="see-all" href="https://letterboxd.com/ashiksanyo/films/" target="_blank" rel="noopener">see the full list on Letterboxd →</a>
+  </main>
+
+  <script src="./assets/films.js"></script>
+  <script>
+    (function renderFilms() {
+      const data = window.FILMS;
+      const root = document.getElementById("films");
+      if (!data || !data.films.length) {
+        root.innerHTML = '<p class="empty-note">Nothing logged yet.</p>';
+        return;
+      }
+
+      const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const stars = (r) => "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "");
+
+      // Group by release year, keeping Letterboxd's order inside each year.
+      const byYear = new Map();
+      for (const f of data.films) {
+        const y = f.year || "Undated";
+        if (!byYear.has(y)) byYear.set(y, []);
+        byYear.get(y).push(f);
+      }
+
+      const years = data.films.map((f) => f.year).filter(Boolean);
+      const rated = data.films.filter((f) => f.rating);
+      const updated = new Date(data.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      document.getElementById("films-stats").textContent =
+        `${data.films.length} films · ${Math.min(...years)}–${Math.max(...years)}` +
+        (rated.length ? ` · avg ★ ${(rated.reduce((a, f) => a + f.rating, 0) / rated.length).toFixed(1)}` : "") +
+        ` · updated ${updated}`;
+
+      root.innerHTML = [...byYear].map(([year, films]) => `
+        <section class="film-year">
+          <h3 class="section-label">${year} <span class="film-count">${films.length} ${films.length === 1 ? "film" : "films"}</span></h3>
+          <ul class="film-grid">
+            ${films.map((f) => `
+              <li>
+                <a class="film" href="https://letterboxd.com/film/${f.slug}/" target="_blank" rel="noopener" title="${esc(f.name)} (${f.year})">
+                  ${f.poster
+                    ? `<img src="./assets/${f.poster}" alt="${esc(f.name)} poster" loading="lazy" width="230" height="345" />`
+                    : `<span class="film-fallback">${esc(f.name)}</span>`}
+                  <span class="film-name">${esc(f.name)}${f.rating ? `<span class="film-stars">${stars(f.rating)}</span>` : ""}</span>
+                  ${f.rating === 5 || f.liked ? `<span class="film-badge">${f.liked ? '<span class="film-heart">♥</span>' : "★"}</span>` : ""}
+                </a>
+              </li>`).join("")}
+          </ul>
+        </section>`).join("");
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

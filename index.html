@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ashik Sanyo</title>
+  <meta name="description" content="Sanyo (Ashik Sanyo) - software engineer building cool stuff at Prime Video, notes from Bangalore." />
+
+  <!-- social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ashik Sanyo" />
+  <meta property="og:description" content="Software engineer building cool stuff at Prime Video. Notes, films, and side projects from Bangalore." />
+  <meta property="og:image" content="https://sanyo.is-a.dev/assets/profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ashik Sanyo" />
+  <meta name="twitter:description" content="Software engineer building cool stuff at Prime Video. Notes, films, and side projects from Bangalore." />
+  <meta name="twitter:image" content="https://sanyo.is-a.dev/assets/profile.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>try{if(sessionStorage.getItem("alter-ego")==="1")document.documentElement.classList.add("alter")}catch(e){}</script>
+</head>
+<body>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./index.html">Ashik Sanyo</a>
+      <nav class="nav" id="site-nav">
+        <a href="./writing.html">writing</a>
+        <a href="./projects.html">projects</a>
+        <a href="./uses.html">uses</a>
+        <a href="./films.html">films</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-controls="site-nav" onclick="document.getElementById('site-nav').classList.toggle('open')">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="meta">
+        <span class="time" id="clock">—:—</span>
+        <span class="sep">|</span>
+        <span class="loc">Bangalore, IN</span>
+        <span class="wx"><span class="wx-icon">☁</span><span id="weather-temp">—°C</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="lede ego-normal">
+          Hey, I'm <b>Sanyo</b> - Ashik on paper. Welcome to my little dent in the
+          internet. I keep this place to think out loud, stash the things I build,
+          and remember what I was obsessed with this month.
+        </p>
+        <p class="lede ego-alt">
+          Same Sanyo, different dimension. This one hears <b>"it's broken in prod"</b>
+          and leans in. Pressure is pleasure, deadlines are speedruns, and every
+          nasty bug is just a boss fight I haven't won yet.
+        </p>
+
+        <h3 class="section-label"><span class="ego-normal">Summary</span><span class="ego-alt">Origin story</span></h3>
+        <ul class="summary ego-normal">
+          <li>26 years old, living in Bangalore, India</li>
+          <li>Software engineer, building cool stuff at <span class="badges"><img class="logo" src="https://www.google.com/s2/favicons?domain=primevideo.com&sz=64" alt="Prime Video logo" loading="lazy" /></span><a href="https://www.primevideo.com" target="_blank" rel="noopener">Prime Video</a></li>
+          <li>Before that, AI engineer at <span class="badges"><img class="logo" src="https://www.google.com/s2/favicons?domain=appsynergies.com&sz=64" alt="Appsynergies logo" loading="lazy" /></span><a href="https://appsynergies.com" target="_blank" rel="noopener">Appsynergies</a>, SE at <span class="badges"><img class="logo" src="https://s3.amazonaws.com/mobileappdaily/mad/uploads/company_profile_monogram_mad_img_1772447363.png" alt="TCS logo" loading="lazy" /></span><a href="https://www.tcs.com" target="_blank" rel="noopener">TCS</a></li>
+          <li>I'm stack-agnostic. The problem picks the tools</li>
+          <li>Film buff, every watch logged on <a href="./films.html">my films page</a></li>
+          <li>Off the clock: <a href="https://www.chess.com/member/ashiksanyo" target="_blank" rel="noopener">chess.com</a>, system diagrams, <a href="https://myanimelist.net" target="_blank" rel="noopener">anime</a> arcs</li>
+          <li>Sundays are for football <img class="emoji" src="https://em-content.zobj.net/source/apple/391/soccer-ball_26bd.png" alt="soccer ball" loading="lazy" />, watching and playing</li>
+        </ul>
+        <ul class="summary ego-alt">
+          <li>Day shift at <span class="badges"><img class="logo" src="https://www.google.com/s2/favicons?domain=primevideo.com&sz=64" alt="Prime Video logo" loading="lazy" /></span><a href="https://www.primevideo.com" target="_blank" rel="noopener">Prime Video</a>, night shift on side quests</li>
+          <li>Levelled up at <span class="badges"><img class="logo" src="https://www.google.com/s2/favicons?domain=appsynergies.com&sz=64" alt="Appsynergies logo" loading="lazy" /></span><a href="https://appsynergies.com" target="_blank" rel="noopener">Appsynergies</a> and <span class="badges"><img class="logo" src="https://s3.amazonaws.com/mobileappdaily/mad/uploads/company_profile_monogram_mad_img_1772447363.png" alt="TCS logo" loading="lazy" /></span><a href="https://www.tcs.com" target="_blank" rel="noopener">TCS</a></li>
+          <li>Pressure is pleasure. The harder the bug, the better</li>
+          <li>Debugger open, music loud, zero panic</li>
+          <li>Blitz on <a href="https://www.chess.com/member/ashiksanyo" target="_blank" rel="noopener">chess.com</a>, because the clock is the fun part</li>
+          <li>Every film logged on <a href="./films.html">my films page</a>, no exceptions</li>
+        </ul>
+
+        <div class="row">
+          <div class="socials">
+            <a href="mailto:ashiksanyo@gmail.com" title="email" aria-label="email">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+            <a href="https://x.com/ashiksanyo" target="_blank" rel="noopener" title="x" aria-label="x">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/ashiksanyo" target="_blank" rel="noopener" title="instagram" aria-label="instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://github.com/ashiksanyo10" target="_blank" rel="noopener" title="github" aria-label="github">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+          </div>
+          <div class="sep vert"></div>
+          <div class="np">
+            <span class="np-vinyl" aria-hidden="true"></span>
+            <span class="np-text">♪ Listening to <a href="https://music.apple.com/us/album/loser-single/1842957385" target="_blank" rel="noopener" id="np-title">Loser</a> <span class="muted">by</span> <a href="https://music.apple.com/us/artist/tame-impala/265855647" target="_blank" rel="noopener" id="np-artist">Tame Impala</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <img src="./assets/profile.jpg" alt="Ashik Sanyo" />
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col ego-normal">
+      <div>
+        <h3 class="section-label"><span class="ego-normal">Projects</span><span class="ego-alt">Gadgets</span></h3>
+        <ul class="proj-list">
+          <li class="proj">
+            <div class="proj-logo indigo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.2 3 7.8 7 9 4-1.2 7-4.8 7-9V6z"/><rect x="9.2" y="11" width="5.6" height="4.6" rx="1"/><path d="M10.4 11V9.6a1.6 1.6 0 0 1 3.2 0V11"/></svg></div>
+            <div class="proj-body">
+              <a class="proj-title" href="./projects/q-day/index.html">Q-Day <span class="arrow">↗</span></a>
+              <p class="proj-desc">An agent skill that makes your website's TLS quantum-ready. For Claude Code, Codex and Kiro.</p>
+            </div>
+          </li>
+          <li class="proj">
+            <div class="proj-logo green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg></div>
+            <div class="proj-body">
+              <a class="proj-title" href="./projects/retrace/index.html">Retrace <span class="arrow">↗</span></a>
+              <p class="proj-desc">One shared memory for your coding agents, built from the sessions already on disk.</p>
+            </div>
+          </li>
+          <li class="proj">
+            <div class="proj-logo purple"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M8.8 10h6.4M12 6.8c1 .9 1.4 2 1.4 3.2s-.4 2.3-1.4 3.2c-1-.9-1.4-2-1.4-3.2s.4-2.3 1.4-3.2M9 17h6"/></svg></div>
+            <div class="proj-body">
+              <a class="proj-title" href="https://digi-passport.netlify.app/" target="_blank" rel="noopener">Digital Passport <span class="arrow">↗</span></a>
+              <p class="proj-desc">A living passport of the places you've actually been.</p>
+            </div>
+          </li>
+          <li class="proj">
+            <div class="proj-logo red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 10h16M8 18v2.5M16 18v2.5"/><circle cx="8" cy="14" r=".6" fill="currentColor"/><circle cx="16" cy="14" r=".6" fill="currentColor"/><path d="M9 6h6"/></svg></div>
+            <div class="proj-body">
+              <a class="proj-title" href="https://keralabus.netlify.app/" target="_blank" rel="noopener">Kerala Bus <span class="arrow">↗</span></a>
+              <p class="proj-desc">An ad-free playlist for a Kerala bus with the windows wide open.</p>
+            </div>
+          </li>
+        </ul>
+        <a class="see-all" href="./projects.html">see all projects →</a>
+      </div>
+
+      <div>
+        <h3 class="section-label"><span class="ego-normal">Writing</span><span class="ego-alt">Field notes</span></h3>
+        <ul class="post-list">
+          <li class="post"><span class="date">13.11.26</span><a href="./posts/m365-outage.html">The Bug That Slept Since July</a></li>
+          <li class="post"><span class="date">06.11.26</span><a href="./posts/million-rows.html">A Million Rows, a Dozen Divs</a></li>
+          <li class="post"><span class="date">06.11.26</span><a href="./posts/weight-space.html">Writing Code in Weights</a></li>
+          <li class="post"><span class="date">26.10.26</span><a href="./posts/six-lines.html">System Design in Six Lines</a></li>
+          <li class="post"><span class="date">23.10.26</span><a href="./posts/php2shell.html">Two Locks, One Week</a></li>
+        </ul>
+        <a class="see-all" href="./writing.html">see all writing →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

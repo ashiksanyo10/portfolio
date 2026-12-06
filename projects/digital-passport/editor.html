@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stamp Editor — Digital Passport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./passport.css" />
+</head>
+<body>
+
+  <header class="chrome">
+    <a class="chrome-home" href="./index.html">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>passport</span>
+    </a>
+    <div class="chrome-brand">
+      <span class="brand-mark">◈</span>
+      <span class="brand-text">STAMP EDITOR</span>
+      <span class="brand-tag">business console · v1</span>
+    </div>
+    <div class="chrome-actions">
+      <a class="chrome-btn" href="./wall.html">← Stamp Wall</a>
+    </div>
+  </header>
+
+  <main class="editor-shell">
+
+    <!-- LEFT: controls -->
+    <aside class="ed-panel">
+      <div class="ed-block">
+        <label class="ed-k">BUSINESS NAME</label>
+        <input id="f-name" type="text" class="ed-input" value="THE ROOFTOP" maxlength="24" />
+      </div>
+
+      <div class="ed-row-2">
+        <div class="ed-block">
+          <label class="ed-k">CATEGORY</label>
+          <select id="f-category" class="ed-input">
+            <option value="bar">Bar</option>
+            <option value="cafe">Cafe</option>
+            <option value="restaurant">Restaurant</option>
+            <option value="hotel">Hotel</option>
+            <option value="music">Music</option>
+            <option value="experience">Experience</option>
+            <option value="shopping">Shopping</option>
+            <option value="travel">Travel</option>
+          </select>
+        </div>
+        <div class="ed-block">
+          <label class="ed-k">YEAR</label>
+          <input id="f-year" type="number" class="ed-input" value="2026" min="1900" max="2099" />
+        </div>
+      </div>
+
+      <div class="ed-row-2">
+        <div class="ed-block">
+          <label class="ed-k">CITY</label>
+          <input id="f-city" type="text" class="ed-input" value="BENGALURU" maxlength="18" />
+        </div>
+        <div class="ed-block">
+          <label class="ed-k">ICON</label>
+          <select id="f-icon" class="ed-input"></select>
+        </div>
+      </div>
+
+      <hr class="ed-hr" />
+
+      <div class="ed-block">
+        <label class="ed-k">SHAPE</label>
+        <div class="chip-grid" id="chip-shape"></div>
+      </div>
+
+      <div class="ed-block">
+        <label class="ed-k">INK</label>
+        <div class="ink-grid" id="chip-ink"></div>
+      </div>
+
+      <div class="ed-block">
+        <label class="ed-k">BORDER</label>
+        <div class="chip-grid" id="chip-border">
+          <button class="chip" data-value="single">Single</button>
+          <button class="chip" data-value="double">Double</button>
+          <button class="chip" data-value="dashed">Dashed</button>
+          <button class="chip" data-value="distressed">Distressed</button>
+        </div>
+      </div>
+
+      <div class="ed-row-2">
+        <div class="ed-block">
+          <label class="ed-k">TEXTURE <span id="v-texture" class="ed-val mono">0.60</span></label>
+          <input id="f-texture" type="range" class="ed-range" min="0" max="1" step="0.05" value="0.6" />
+        </div>
+        <div class="ed-block">
+          <label class="ed-k">DISTRESS <span id="v-distress" class="ed-val mono">0.35</span></label>
+          <input id="f-distress" type="range" class="ed-range" min="0" max="1" step="0.05" value="0.35" />
+        </div>
+      </div>
+
+      <div class="ed-actions">
+        <button class="ed-btn" id="btn-randomize">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+          Randomize
+        </button>
+        <button class="ed-btn primary" id="btn-save">Save Stamp</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT: preview -->
+    <section class="ed-preview">
+      <div class="ep-inner">
+        <div class="ep-eyebrow mono">LIVE PREVIEW</div>
+        <div class="ep-stage" id="preview-stage"></div>
+
+        <div class="ep-meta">
+          <div class="ep-serial mono" id="preview-serial">STAMP · v1 · draft</div>
+          <div class="ep-config mono" id="preview-config"></div>
+        </div>
+
+        <!-- User-issued version: a specific person's stamped copy -->
+        <div class="ep-issued">
+          <div class="ei-head">
+            <span class="mono">AS STAMPED IN A PASSPORT</span>
+            <span class="mono ei-num" id="preview-issue">#004821</span>
+          </div>
+          <div class="ei-body" id="preview-issued"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./stamp-engine.js"></script>
+  <script src="./businesses.js"></script>
+  <script>
+    // ---------------------------------------------------------------
+    // Build UI
+    // ---------------------------------------------------------------
+    const iconSelect = document.getElementById("f-icon");
+    StampEngine.ICON_KEYS.forEach(k => {
+      const opt = document.createElement("option");
+      opt.value = k; opt.textContent = k;
+      iconSelect.appendChild(opt);
+    });
+
+    const shapeGrid = document.getElementById("chip-shape");
+    StampEngine.SHAPES.forEach(s => {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.dataset.value = s;
+      b.textContent = s.replace("-", " ");
+      shapeGrid.appendChild(b);
+    });
+
+    const inkGrid = document.getElementById("chip-ink");
+    StampEngine.INK_KEYS.forEach(k => {
+      const b = document.createElement("button");
+      b.className = "ink-chip";
+      b.dataset.value = k;
+      b.style.background = StampEngine.INKS[k];
+      b.title = k;
+      inkGrid.appendChild(b);
+    });
+
+    // ---------------------------------------------------------------
+    // State
+    // ---------------------------------------------------------------
+    const state = {
+      id: "editor-draft",
+      name: "THE ROOFTOP",
+      city: "BENGALURU",
+      category: "bar",
+      year: 2026,
+      shape: "circle",
+      ink: "burgundy",
+      icon: "moon",
+      border: "double",
+      texture: 0.6,
+      distress: 0.35,
+    };
+
+    // If ?load=id is present and matches a business, populate from it.
+    const params = new URLSearchParams(location.search);
+    const loadId = params.get("load");
+    if (loadId) {
+      const biz = window.BUSINESSES.find(b => b.id === loadId);
+      if (biz) Object.assign(state, biz);
+    }
+
+    // ---------------------------------------------------------------
+    // Sync UI from state
+    // ---------------------------------------------------------------
+    function syncUI() {
+      document.getElementById("f-name").value = state.name;
+      document.getElementById("f-city").value = state.city;
+      document.getElementById("f-year").value = state.year;
+      document.getElementById("f-category").value = state.category;
+      document.getElementById("f-icon").value = state.icon;
+      document.getElementById("f-texture").value = state.texture;
+      document.getElementById("f-distress").value = state.distress;
+      document.getElementById("v-texture").textContent = Number(state.texture).toFixed(2);
+      document.getElementById("v-distress").textContent = Number(state.distress).toFixed(2);
+
+      selectChip("chip-shape", state.shape);
+      selectChip("chip-ink", state.ink);
+      selectChip("chip-border", state.border);
+    }
+
+    function selectChip(gridId, value) {
+      document.querySelectorAll(`#${gridId} .chip, #${gridId} .ink-chip`).forEach(c => {
+        c.classList.toggle("active", c.dataset.value === value);
+      });
+    }
+
+    // ---------------------------------------------------------------
+    // Render preview
+    // ---------------------------------------------------------------
+    function renderPreview() {
+      // Business version
+      const cfg = {
+        id: state.id, name: state.name, city: state.city, category: state.category,
+        year: Number(state.year), shape: state.shape, ink: state.ink, icon: state.icon,
+        border: state.border, texture: Number(state.texture), distress: Number(state.distress),
+      };
+      const svgHTML = StampEngine.render(cfg);
+      const stage = document.getElementById("preview-stage");
+      stage.innerHTML = svgHTML;
+
+      // User-issued version (same design + user serial)
+      document.getElementById("preview-issued").innerHTML = svgHTML;
+
+      // Meta
+      const codePrefix = (StampEngine.resolveConfig(cfg)._motif.code || "GEN") + "-" +
+                        state.name.replace(/[^A-Z]/gi, "").slice(0, 3).toUpperCase();
+      document.getElementById("preview-serial").textContent =
+        `STAMP · v1 · ${codePrefix}`;
+      document.getElementById("preview-config").textContent =
+        `${state.shape} · ${state.ink} · ${state.icon} · ${state.border}`;
+      document.getElementById("preview-issue").textContent =
+        "#" + String(4820 + Math.floor(Math.random() * 40)).padStart(6, "0");
+    }
+
+    // ---------------------------------------------------------------
+    // Bindings
+    // ---------------------------------------------------------------
+    document.getElementById("f-name").addEventListener("input", e => { state.name = e.target.value.toUpperCase(); renderPreview(); });
+    document.getElementById("f-city").addEventListener("input", e => { state.city = e.target.value.toUpperCase(); renderPreview(); });
+    document.getElementById("f-year").addEventListener("input", e => { state.year = e.target.value; renderPreview(); });
+    document.getElementById("f-category").addEventListener("change", e => { state.category = e.target.value; renderPreview(); });
+    document.getElementById("f-icon").addEventListener("change", e => { state.icon = e.target.value; renderPreview(); });
+    document.getElementById("f-texture").addEventListener("input", e => {
+      state.texture = parseFloat(e.target.value);
+      document.getElementById("v-texture").textContent = state.texture.toFixed(2);
+      renderPreview();
+    });
+    document.getElementById("f-distress").addEventListener("input", e => {
+      state.distress = parseFloat(e.target.value);
+      document.getElementById("v-distress").textContent = state.distress.toFixed(2);
+      renderPreview();
+    });
+
+    function bindChipGrid(gridId, key) {
+      document.querySelectorAll(`#${gridId} .chip, #${gridId} .ink-chip`).forEach(chip => {
+        chip.addEventListener("click", () => {
+          state[key] = chip.dataset.value;
+          selectChip(gridId, state[key]);
+          renderPreview();
+        });
+      });
+    }
+    bindChipGrid("chip-shape", "shape");
+    bindChipGrid("chip-ink", "ink");
+    bindChipGrid("chip-border", "border");
+
+    document.getElementById("btn-randomize").addEventListener("click", () => {
+      const next = StampEngine.randomize(state, String(Math.random()));
+      Object.assign(state, next);
+      syncUI();
+      renderPreview();
+    });
+
+    document.getElementById("btn-save").addEventListener("click", () => {
+      // Persist to localStorage as a saved draft
+      const saved = JSON.parse(localStorage.getItem("stamp-drafts") || "[]");
+      saved.unshift({ ...state, savedAt: Date.now() });
+      localStorage.setItem("stamp-drafts", JSON.stringify(saved.slice(0, 20)));
+      const btn = document.getElementById("btn-save");
+      const orig = btn.textContent;
+      btn.textContent = "Saved ✓";
+      setTimeout(() => btn.textContent = orig, 1200);
+    });
+
+    // Initial paint
+    syncUI();
+    renderPreview();
+  </script>
+</body>
+</html>

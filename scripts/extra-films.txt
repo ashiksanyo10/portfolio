@@ -1,0 +1,6 @@
+# Films I've watched but haven't logged on Letterboxd.
+# One per line: Title (Year). The script finds each on Letterboxd for the poster.
+# If it picks the wrong film, pin the slug: Title (Year) | letterboxd-slug
+# Anything later logged on Letterboxd is skipped here automatically.
+# Same-name films are easy to mix up (Baby 2015 is baby-2015-3), so pin those.
+

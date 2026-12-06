@@ -1,0 +1,22 @@
+# Not part of the site
+*.mp4
+*.zip
+*.txt
+*.csv
+/image.png
+/IMG_4100.jpg
+/8E409A70-C33C-4CC9-A2E3-56A9A32EBFC9.png
+/34F83C91-133A-48D7-9453-EDE956D411D6.png
+/C5CBA2BF-A90B-40C7-99A5-B8BC54C96865.png
+
+# Python
+__pycache__/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# ...but these belong to the site
+!projects/q-day/q-day.zip
+!scripts/extra-films.txt

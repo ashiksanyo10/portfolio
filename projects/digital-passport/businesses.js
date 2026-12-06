@@ -1,0 +1,23 @@
+// 20 example businesses for the Stamp Wall.
+window.BUSINESSES = [
+  { id: "roo",  name: "THE ROOFTOP",     city: "BENGALURU", category: "bar",        year: 2019, icon: "moon",    ink: "burgundy",    shape: "circle",       border: "double",     distress: 0.32 },
+  { id: "nar",  name: "CAFE NARA",       city: "BENGALURU", category: "cafe",       year: 2021, icon: "cup",     ink: "brick",       shape: "ticket",       border: "dashed",     distress: 0.22 },
+  { id: "boo",  name: "BOOMERANG",       city: "BENGALURU", category: "bar",        year: 2018, icon: "star",    ink: "oxblood",     shape: "oval",         border: "double",     distress: 0.4 },
+  { id: "mir",  name: "MIRAGE LIVE",     city: "BENGALURU", category: "music",      year: 2022, icon: "note",    ink: "deep-violet", shape: "ticket",       border: "single",     distress: 0.28 },
+  { id: "gra",  name: "THE GRAND",       city: "BENGALURU", category: "hotel",      year: 2011, icon: "key",     ink: "navy",        shape: "shield",       border: "double",     distress: 0.15 },
+  { id: "cha",  name: "CHAI KHAAN",      city: "BENGALURU", category: "cafe",       year: 2020, icon: "steam",   ink: "ochre",       shape: "rounded-rect", border: "single",     distress: 0.3 },
+  { id: "ora",  name: "ORA & OAK",       city: "BENGALURU", category: "restaurant", year: 2023, icon: "flame",   ink: "forest",      shape: "hexagon",     border: "double",     distress: 0.25 },
+  { id: "pol",  name: "POLARIS",         city: "MUMBAI",    category: "bar",        year: 2017, icon: "moon",    ink: "indigo",      shape: "emblem",      border: "single",     distress: 0.38 },
+  { id: "sil",  name: "SILVER PLATE",    city: "MUMBAI",    category: "restaurant", year: 2015, icon: "plate",   ink: "burgundy",    shape: "circle",      border: "double",     distress: 0.2 },
+  { id: "hop",  name: "HOP HOUSE",       city: "MUMBAI",    category: "bar",        year: 2020, icon: "glass",   ink: "brick",       shape: "circle",      border: "distressed", distress: 0.5 },
+  { id: "sun",  name: "SUNDIAL HOTEL",   city: "GOA",       category: "hotel",      year: 2009, icon: "building",ink: "teal",        shape: "shield",      border: "single",     distress: 0.18 },
+  { id: "sea",  name: "SEA SIDE CAFE",   city: "GOA",       category: "cafe",       year: 2016, icon: "bean",    ink: "teal",        shape: "circle",      border: "dashed",     distress: 0.3 },
+  { id: "kon",  name: "KONA STUDIOS",    city: "TOKYO",     category: "music",      year: 2018, icon: "waveform",ink: "black",       shape: "rounded-rect",border: "single",     distress: 0.24 },
+  { id: "ich",  name: "ICHIGO BAR",      city: "TOKYO",     category: "bar",        year: 2014, icon: "star",    ink: "oxblood",     shape: "hexagon",     border: "double",     distress: 0.3 },
+  { id: "pat",  name: "PATISSERIE 12",   city: "PARIS",     category: "cafe",       year: 2008, icon: "cup",     ink: "burgundy",    shape: "oval",        border: "single",     distress: 0.22 },
+  { id: "lum",  name: "LUMIÈRE",         city: "PARIS",     category: "restaurant", year: 2004, icon: "flame",   ink: "ochre",       shape: "shield",      border: "double",     distress: 0.2 },
+  { id: "abb",  name: "ABBEY ROAD LIVE", city: "LONDON",    category: "music",      year: 1999, icon: "speaker", ink: "navy",        shape: "ticket",      border: "single",     distress: 0.35 },
+  { id: "cel",  name: "CELLAR & CO.",    city: "LONDON",    category: "bar",        year: 2012, icon: "glass",   ink: "deep-violet", shape: "circle",      border: "double",     distress: 0.28 },
+  { id: "coa",  name: "COAST ROAM",      city: "NEWYORK",   category: "travel",     year: 2019, icon: "plane",   ink: "indigo",      shape: "emblem",      border: "single",     distress: 0.32 },
+  { id: "mnk",  name: "MONK BOOKS",      city: "KODAGU",    category: "shopping",   year: 2013, icon: "tag",     ink: "forest",      shape: "octagon",     border: "double",     distress: 0.26 },
+];

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uses — Sanyo</title>
+  <meta name="description" content="The gear, software and small things Sanyo uses day to day." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./index.html">Ashik Sanyo</a>
+      <nav class="nav" id="site-nav">
+        <a href="./writing.html">writing</a>
+        <a href="./projects.html">projects</a>
+        <a href="./uses.html" aria-current="page">uses</a>
+        <a href="./films.html">films</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-controls="site-nav" onclick="document.getElementById('site-nav').classList.toggle('open')">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="meta">
+        <span class="time" id="clock">—:—</span>
+        <span class="sep">|</span>
+        <span class="loc">Bangalore, IN</span>
+        <span class="wx"><span class="wx-icon">☁</span><span id="weather-temp">—°C</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <a class="crumb" href="./index.html">‹ Home</a>
+    <h1 class="page-title"><span class="ego-normal">Uses</span><span class="ego-alt">Loadout</span></h1>
+    <p class="uses-intro">The stuff I reach for most days. A living list, so it drifts as I swap things out.</p>
+
+    <div class="uses-now">
+      <span class="uses-now-k"><span class="u-live"></span>right now</span>
+      <span class="uses-now-v">Fedora desktop · VS Code in the dark · a mechanical board · an iPhone within reach</span>
+    </div>
+
+    <div class="uses-grid">
+      <section class="uses-card">
+        <h3 class="section-label">Desk<em>06</em></h3>
+        <ul class="uses-list">
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=fedoraproject.org&sz=64" alt="" loading="lazy" /></span><div><b>Custom desktop, Fedora</b><span>Built it myself. Fedora Linux.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=lenovo.com&sz=64" alt="" loading="lazy" /></span><div><b>Lenovo monitor</b><span>The one screen everything lands on.</span></div></li>
+          <li><span class="u-ico dark"><img src="./assets/logos/evofox.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('mono');this.replaceWith('⌨')" /></span><div><b>EvoFox</b><span>Mechanical esports keyboard.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=antesports.com&sz=64" alt="" loading="lazy" /></span><div><b>Ant Esports</b><span>Gaming peripherals.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=apple.com&sz=64" alt="" loading="lazy" /></span><div><b>iPhone</b><span>Where the chess, music and films actually happen.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=sony.com&sz=64" alt="" loading="lazy" /></span><div><b>Sony WH-CH520</b><span>On my ears most of the day.</span></div></li>
+        </ul>
+      </section>
+
+      <section class="uses-card">
+        <h3 class="section-label">Editor<em>05</em></h3>
+        <ul class="uses-list">
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=code.visualstudio.com&sz=64" alt="" loading="lazy" /></span><div><b>VS Code</b><span>Dark theme, always.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=jetbrains.com&sz=64" alt="" loading="lazy" /></span><div><b>IntelliJ IDEA</b><span>Still running it free thanks to my college ID, lol.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=vercel.com&sz=64" alt="" loading="lazy" /></span><div><b>Geist &amp; Geist Mono</b><span>Everywhere, the editor and this site both.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=claude.ai&sz=64" alt="" loading="lazy" /></span><div><b>Claude Code</b><span>A pair for the fiddly parts and the writing.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=kiro.dev&sz=64" alt="" loading="lazy" /></span><div><b>Kiro CLI</b><span>An agent in the terminal, for when I don't want to leave it.</span></div></li>
+        </ul>
+      </section>
+
+      <section class="uses-card uses-wide">
+        <h3 class="section-label">Stack<em>08</em></h3>
+        <div class="u-tiles">
+          <div class="u-tile"><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=python.org&sz=64" alt="" loading="lazy" /></span><b>Python</b><span>The default for most of what I build.</span></div>
+          <div class="u-tile"><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=tensorflow.org&sz=64" alt="" loading="lazy" /></span><b>TensorFlow</b><span>For the model work.</span></div>
+          <div class="u-tile"><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=pytorch.org&sz=64" alt="" loading="lazy" /></span><b>PyTorch</b><span>For research-y models and quick experiments.</span></div>
+          <div class="u-tile"><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=nvidia.com&sz=64" alt="" loading="lazy" /></span><b>CUDA</b><span>When it needs to run on the GPU.</span></div>
+          <div class="u-tile"><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=rust-lang.org&sz=64" alt="" loading="lazy" /></span><b>Rust</b><span>When it needs to be fast and not lie to me.</span></div>
+          <div class="u-tile"><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=go.dev&sz=64" alt="" loading="lazy" /></span><b>Go</b><span>For services and small, fast tools.</span></div>
+          <div class="u-tile"><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=typescriptlang.org&sz=64" alt="" loading="lazy" /></span><b>TypeScript</b><span>For anything that runs in a browser or on Node.</span></div>
+          <div class="u-tile"><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=64" alt="" loading="lazy" /></span><b>AWS</b><span>Where the things I build actually run.</span></div>
+        </div>
+      </section>
+
+      <section class="uses-card">
+        <h3 class="section-label">Off the clock<em>03</em></h3>
+        <ul class="uses-list">
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=chess.com&sz=64" alt="" loading="lazy" /></span><div><b><a href="https://www.chess.com/member/ashiksanyo" target="_blank" rel="noopener">chess.com</a></b><span>Caro-Kann with black, the Italian with white. A few blitz games before bed.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=music.apple.com&sz=64" alt="" loading="lazy" /></span><div><b>Apple Music</b><span>Mostly The Weeknd. A lot of The Weeknd.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=letterboxd.com&sz=64" alt="" loading="lazy" /></span><div><b><a href="https://letterboxd.com/ashiksanyo/films/" target="_blank" rel="noopener">Letterboxd</a></b><span>Every film I watch, logged obsessively.</span></div></li>
+        </ul>
+      </section>
+
+      <section class="uses-card">
+        <h3 class="section-label">Shelf<em>02</em></h3>
+        <ul class="uses-list">
+          <li><span class="u-ico dark"><img class="wide" src="./assets/logos/hotwheels.png" alt="" loading="lazy" /></span><div><b>Hot Wheels <i class="u-chip">~50</i></b><span>About fifty of them on the window ledge by the desk.</span></div></li>
+          <li><span class="u-ico"><img src="https://www.google.com/s2/favicons?domain=lego.com&sz=64" alt="" loading="lazy" /></span><div><b>LEGO</b>
+            <ul class="uses-tree">
+              <li><b><a href="https://www.lego.com/en-us/product/oracle-red-bull-racing-rb20-f1-car-42206" target="_blank" rel="noopener">Technic Oracle Red Bull Racing RB20</a> <i class="u-chip">42206</i></b><span>Du Du Du Max Verstappen</span></li>
+              <li><b><a href="https://www.lego.com/en-us/product/batman-bruce-wayne-and-the-batsuit-30726" target="_blank" rel="noopener">Batman: Bruce Wayne &amp; the Batsuit</a> <i class="u-chip">30726</i></b><span>I am Batman (no, Spider-Man tbh)</span></li>
+            </ul>
+          </div></li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

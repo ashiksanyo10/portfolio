@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stamp Wall — Digital Passport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./passport.css" />
+</head>
+<body>
+
+  <header class="chrome">
+    <a class="chrome-home" href="./index.html">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>passport</span>
+    </a>
+    <div class="chrome-brand">
+      <span class="brand-mark">◈</span>
+      <span class="brand-text">STAMP WALL</span>
+      <span class="brand-tag">20 businesses · procedural engine</span>
+    </div>
+    <div class="chrome-actions">
+      <a class="chrome-btn" href="./editor.html">Editor →</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <div class="wall-head">
+      <h1 class="wall-title">Twenty Stamps.<br/>One Passport Universe.</h1>
+      <p class="wall-sub">
+        Every stamp below is generated procedurally from a small JSON config.
+        No two are hand-drawn. They share ink, geometry, and typography rules,
+        but each one belongs unmistakably to its own place.
+      </p>
+    </div>
+
+    <div class="wall-controls">
+      <div class="filter-row">
+        <span class="filter-label mono">FILTER</span>
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="bar">Bar</button>
+        <button class="filter-btn" data-cat="cafe">Cafe</button>
+        <button class="filter-btn" data-cat="restaurant">Restaurant</button>
+        <button class="filter-btn" data-cat="hotel">Hotel</button>
+        <button class="filter-btn" data-cat="music">Music</button>
+        <button class="filter-btn" data-cat="travel">Travel</button>
+        <button class="filter-btn" data-cat="shopping">Shopping</button>
+      </div>
+      <button class="chrome-btn" id="btn-shuffle">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+        Reshuffle Layout
+      </button>
+    </div>
+
+    <div class="wall" id="wall"></div>
+
+    <footer class="foot">
+      <span class="f-l mono">PHASE 02 · PROCEDURAL STAMP ENGINE</span>
+      <span class="f-r mono">try the <a href="./editor.html">editor →</a></span>
+    </footer>
+  </main>
+
+  <script src="./stamp-engine.js"></script>
+  <script src="./businesses.js"></script>
+  <script>
+    const wall = document.getElementById("wall");
+    let currentFilter = "all";
+    let rotationSeed = 1;
+
+    function rotationFor(id, i) {
+      // Deterministic small rotation for the tile so reshuffle changes it.
+      let h = 0;
+      const s = id + "|" + rotationSeed;
+      for (let c = 0; c < s.length; c++) h = ((h << 5) - h + s.charCodeAt(c)) | 0;
+      const t = ((h >>> 0) % 700) / 100 - 3.5;
+      return t;
+    }
+
+    function render() {
+      wall.innerHTML = "";
+      const items = window.BUSINESSES.filter(b => currentFilter === "all" || b.category === currentFilter);
+      items.forEach((b, i) => {
+        const tile = document.createElement("article");
+        tile.className = "wall-tile";
+        tile.style.setProperty("--rot", rotationFor(b.id, i) + "deg");
+        tile.innerHTML = `
+          <div class="wt-stamp">${window.StampEngine.render(b)}</div>
+          <div class="wt-meta">
+            <div class="wt-name">${b.name}</div>
+            <div class="wt-sub mono">${b.city} · ${b.category.toUpperCase()} · ${b.year}</div>
+          </div>
+        `;
+        tile.addEventListener("click", () => {
+          location.href = "./editor.html?load=" + encodeURIComponent(b.id);
+        });
+        wall.appendChild(tile);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.cat;
+        render();
+      });
+    });
+    document.getElementById("btn-shuffle").addEventListener("click", () => {
+      rotationSeed = Math.floor(Math.random() * 1000);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
